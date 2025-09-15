@@ -7,24 +7,41 @@ active: boolean;
 onClick: ()=> void;
 }
 
-const StyledButton = styled.button<{$active: boolean}>`
-padding: 10px 20px;
-border: none;
-border-radius: 5px;
-font-size: 16px;
-font-weight: bold;
-cursor: pointer;
-background-color: ${({$active }) => ($active ? "#007bff" : "#ccc")};
-color: ${({$active }) => ($active ? "#fff" : "#131212ff")};
-${({$active }) => !$active && "cursor: not-allowed;"}
+const StyledButton = styled.button<{ active: boolean }>`
+  margin:20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: ${({ active }) => (active ? "pointer" : "not-allowed")};
+  background-color: ${({ active }) => (active ?  "#0056b3": "#ccc")};
+  color: ${({ active }) => (active ? "#fff" : "#131212ff")};
 
-transition: background-color 0.3s ease; 
+  &:hover {
+    background-color: ${({ active }) => (active ? "#007bff" : "#ccc")};
+  }
+
+  &:active {
+    background-color: ${({ active }) => (active ? "#007bff" : "#ccc")};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
 `;
 
 export const Button: React.FC<IButton> = ({ content, active, onClick }) => {
+
+const ButtonClick = (): void =>{
+    if(active) {
+       onClick();
+    }
+}
+
 return (
-<StyledButton $active={active} onClick={active ? onClick : undefined}>
-{content}
-</StyledButton>
+  <StyledButton active={active} onClick={ButtonClick} disabled={!active}>
+    {content}
+  </StyledButton>
 );
 };
