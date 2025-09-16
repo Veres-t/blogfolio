@@ -6,6 +6,16 @@ interface IHamburgerMenu {
   active: boolean;
 }
 
+export const HamburgerMenu: React.FC<IHamburgerMenu> = ({ onClick, active }) => {
+  return (
+    <StyledHamburgerMenu onClick={onClick} $active={active}>
+      <div />
+      <div />
+      <div />
+    </StyledHamburgerMenu>
+  );
+};
+
 const StyledHamburgerMenu = styled.button<{ $active: boolean }>`
 margin-left: 20px;  
 width: 35px;
@@ -43,13 +53,3 @@ div {
       $active ? "rotate(-45deg) translate(6px, -6px)" : "none"};
   }
 `;
-
-export const HamburgerMenu: React.FC<IHamburgerMenu> = ({ onClick, active }) => {
-  return (
-    <StyledHamburgerMenu onClick={onClick} $active={active}>
-      <div />
-      <div />
-      <div />
-    </StyledHamburgerMenu>
-  );
-};

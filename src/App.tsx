@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { FC, useState } from 'react';
 import { Title } from "./components/Title";
 import { User } from "./components/User";
 import { Button } from "./components/Button";
@@ -16,16 +16,9 @@ function App() {
     <div>
       <Title text={'Sign In'} />
       <User username={'Tatiana Veres'} />
-      <Button
-        content="Secondary 2"
-        active={true}
-        onClick={() => console.log("Button clicked!")}
-      />
-      <Button
-  content="Disabled"
-  active={false}
-  onClick={() => console.log("Should NOT fire!")}
-/>
+      <Button type="Primary" text="Primary"></Button>
+      <Button type="Secondary" text="Secondary"></Button>
+      <Button type="Secondary2" text="Secondary 2"></Button>
       <HamburgerMenu
         active={menuOpen}
         onClick={toggleMenu}
