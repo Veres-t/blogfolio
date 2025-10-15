@@ -1,78 +1,172 @@
-import React, { FC, useState } from 'react';
-import styled from "styled-components";
+// src/components/common/Button/Button.tsx
+import React, { FC } from 'react';
+import styled, { css } from 'styled-components';
+
+type ButtonVariant =
+  | 'Primary'
+  | 'Secondary'
+  | 'Secondary2'
+  | 'IconWithText'
+  | 'Icon';
 
 interface IButton {
-  type: 'Primary' | 'Secondary' | 'Secondary2';
-  text: string;
+  variant: ButtonVariant;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  width?: string;
+  height?: string;
+  type?: 'button' | 'submit' | 'reset';
+  children: React.ReactNode;
+  isLiked?: boolean;    // для Icon
+  isDisliked?: boolean; // для Icon
 }
 
-export const Button: React.FC<IButton> = ({ type, text, onClick }) => {
-  const [isActive, setIsActive] = useState(false);
-
-  const onButtonClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
-    setIsActive(true);
-
-    if (onClick) {
-      onClick(e);
-    }
-  };
-
+const Button: FC<IButton> = ({
+  variant,
+  onClick,
+  width,
+  height,
+  type = 'button',
+  children,
+  isLiked,
+  isDisliked,
+}) => {
   return (
-    <StyledButton
-      $type={type}
-      $isActive={isActive}
-      onClick={onButtonClick}>
-      {text}
-    </StyledButton>
+    <ButtonComponent
+      $variant={variant}
+      $width={width}
+      $height={height}
+      $isLiked={isLiked}
+      $isDisliked={isDisliked}
+      type={type}
+      onClick={onClick}
+    >
+      {children}
+    </ButtonComponent>
   );
 };
 
-const StyledButton = styled.button<{
-  $type: 'Primary' | 'Secondary' | 'Secondary2';
-  $isActive: boolean;
+export default Button;
+
+const ButtonComponent = styled.button<{
+  $variant: ButtonVariant;
+  $width?: string;
+  $height?: string;
+  $isLiked?: boolean;
+  $isDisliked?: boolean;
 }>`
-  font-size: 18px;
+  font-size: 14px;
   font-weight: bold;
+  margin: 10px auto 0;
+  padding: 10px 12px;
   display: flex;
-  padding: 12px 25px;
-  border: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 2px;
   cursor: pointer;
-  justify-content: left;
-  margin: 20px;
-  border-radius: 3px;
+  width: ${({ $width }) => $width || 'auto'};
+  height: ${({ $height }) => $height || 'auto'};
+  border: none;
   transition: all 0.2s ease;
 
-  ${({ $type, $isActive }) => {
-    switch ($type) {
+  svg {
+    width: 16px;
+    height: 16px;
+    color: inherit;
+    margin: 0 6px;
+  }
+
+  ${({ $variant, $isLiked, $isDisliked }) => {
+    switch ($variant) {
       case 'Primary':
-        return `
-          background-color: ${$isActive ? '#D9D9D9' : '#1c3aa7ff'};
-          color: ${$isActive ? '#6C6C6C' : '#FFFFFF'};
-          ${$isActive ? 'transform: scale(0.97);' : ''}
+        return css`
+          background-color: rgb(14, 49, 176);
+          color: white;
           &:hover {
-            background-color: ${$isActive ? '#C8C8C8' : '#5E7EF4'};
+            background-color: rgb(20, 60, 200);
+          }
+          &:active {
+            background-color: rgb(217, 217, 217);
+            color: rgb(108, 108, 108);
+            transform: scale(0.97);
           }
         `;
       case 'Secondary':
-        return `
-          background-color: ${$isActive ? '#D9D9D9' : '#F0F1F1'};
-          color: ${$isActive ? '#6C6C6C' : '#000000'};
-          ${$isActive ? 'transform: scale(0.97);' : ''}
+        return css`
+          background-color: rgb(220, 220, 220);
+          color: black;
           &:hover {
-            background-color: ${$isActive ? '#C8C8C8' : '#9A9696'};
+            background-color: rgb(189, 189, 189);
+          }
+          &:active {
+            background-color: rgb(217, 217, 217);
+            color: rgb(108, 108, 108);
+            transform: scale(0.97);
           }
         `;
       case 'Secondary2':
-        return `
+        return css`
           background-color: transparent;
-          color: ${$isActive ? '#6C6C6C' : '#eb1616ff'};
-          border: none;
-          ${$isActive ? 'transform: scale(0.97);' : ''}
-
+          color: red;
           &:hover {
-            ${$isActive ? '' : 'border: 1px solid #B9BDBD;'}
+            border: 1px solid rgb(209, 211, 211);
           }
+          &:active {
+            background-color: rgb(217, 217, 217);
+            color: rgb(108, 108, 108);
+            border: 0;
+            transform: scale(0.97);
+          }
+        `;
+      case 'IconWithText':
+        return css`
+          background-color: rgb(217, 217, 217);
+          color: rgb(108, 108, 108);
+          &:hover {
+            background-color: rgb(189, 189, 189);
+            color: black;
+          }
+          &:disabled {
+            background-color: rgb(240, 240, 240);
+            color: rgb(190, 190, 190);
+          }
+        `;
+      case 'Icon':
+        return css`
+          background-color: rgb(217, 217, 217);
+          color: rgb(108, 108, 108);
+          padding: 8px;
+          &:hover {
+            ${$isLiked &&
+            css`
+              background-color: rgb(20, 60, 200);
+              color: white;
+            `}
+            ${$isDisliked &&
+            css`
+              background-color: red;
+              color: white;
+            `}
+            ${!$isLiked &&
+            !$isDisliked &&
+            css`
+              background-color: rgb(189, 189, 189);
+              color: black;
+            `}
+          }
+          &:disabled {
+            background-color: rgb(240, 240, 240);
+            color: rgb(190, 190, 190);
+            cursor: not-allowed;
+          }
+          &:active {
+            transform: scale(0.97);
+          }
+        `;
+      default:
+        return css`
+          background-color: #fffdfd;
+          color: #000000;
         `;
     }
   }}

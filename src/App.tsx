@@ -1,62 +1,28 @@
-import React, { useState } from 'react';
-import { Title } from "./components/common/Title/Title";
-import { User } from "./components/common/User/User";
-import { Button } from "./components/common/Button/Button";
-import { HamburgerMenu } from "./components/common/HamburgerMenu/HamburgerMenu";
-import "./App.css"; // пустой
-import { Textarea } from './components/common/Textarea';
-import { Input } from './components/common/Input';
-import { Tabs } from './components/common/Tabs/Tabs'; 
-import PostList from './components/PostList/PostList'; 
+// src/App.tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider as StyledThemeProvider } from 'styled-components';
+import BlogList from './components/common/Pages/BlogList';
+import SignUp from './components/common/Pages/SignUp';
+import Template from './components/common/Pages/Template';
+import PostPage from './components/common/Pages/PostPage';
+import SignIn from './components/common/Pages/SignIn';
+import Success from './components/common/Pages/Success';
 
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false); 
-  const [text, setText] = useState('');           
-  const [name, setName] = useState('');           
-  const [email, setEmail] = useState('');         
-  const [password, setPassword] = useState('');   
-
-  const [activeTab, setActiveTab] = useState("tab1"); 
-
-  const toggleMenu = () => {
-    setMenuOpen((prev) => !prev);
-  };
-
+const App: React.FC = () => {
   return (
-    <div>
-      <Title text={'Sign In'} />
-      <User username={'Tatiana Veres'} />
-      <Button type="Primary" text="Primary" />
-      <Button type="Secondary" text="Secondary" />
-      <Button type="Secondary2" text="Secondary 2" />
-      <HamburgerMenu active={menuOpen} onClick={toggleMenu} />
-
-      <Textarea
-        value={text}
-        onTextUpdate={setText} 
-        title="Text"           
-      />
-
-      <Input
-        value={name}
-        onChange={setName}
-        label="Name"
-        placeholder="Введите имя"
-      />
-      <Tabs
-        tabs={[
-          { label: "All", value: "tab1" },
-          { label: "My favorites", value: "tab2" },
-          { label: "Popular (disabled)", value: "tab3", disabled: true }
-        ]}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
-      <PostList layout="default" />
-    </div>
-    
+    <Router>
+      <Routes>
+        <Route path="/" element={<Template />} />
+        <Route path="/blog" element={<BlogList />} />
+        <Route path="/post/:id" element={<PostPage />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/success" element={<Success />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;

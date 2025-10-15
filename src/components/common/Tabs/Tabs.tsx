@@ -1,3 +1,4 @@
+// src/components/common/Tabs/Tabs.tsx
 import React, { FC } from "react";
 import styled from "styled-components";
 
@@ -11,7 +12,7 @@ interface TabsProps {
   tabs: TabItem[];                   
   activeTab: string;                 
   onTabChange: (value: string) => void; 
-  disabled?: boolean;               
+  disabled?: boolean;                
 }
 
 export const Tabs: FC<TabsProps> = ({ tabs, activeTab, onTabChange, disabled }) => {
@@ -36,7 +37,6 @@ export const Tabs: FC<TabsProps> = ({ tabs, activeTab, onTabChange, disabled }) 
     </Wrapper>
   );
 };
-
 
 const Wrapper = styled.div`
   width: 400px;
