@@ -2,52 +2,52 @@
 import React, { useState } from "react";
 import FormTemplate from "./FormTemplate";
 import { Input } from "../Input";
-import  Button  from "../Button";
+import Button from "../Button";
 import { StyledLink } from "./SignUp";
 import styled from "styled-components";
 
 const SignIn: React.FC = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [userEmail, setUserEmail] = useState("");
+  const [userPassword, setUserPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log({ email, password });
-    // Можно добавить логику авторизации через API
+    console.log({ userEmail, userPassword });
+    // Здесь может быть логика авторизации
   };
 
   return (
-    <FormTemplate title="Sign In" showBackButton={true}>
-      <form onSubmit={handleSubmit}>
-        <InputsWrapper>
+    <FormTemplate title="Sign In" showBackButton>
+      <form onSubmit={handleLogin}>
+        <FormFields>
           <Input
             label="Email"
             type="email"
             placeholder="Your email"
-            value={email}
-            onChange={setEmail}
+            value={userEmail}
+            onChange={setUserEmail}
           />
 
           <Input
             label="Password"
             type="password"
             placeholder="Your password"
-            value={password}
-            onChange={setPassword}
+            value={userPassword}
+            onChange={setUserPassword}
           />
 
-          <ForgotLink>
+          <PasswordResetLink>
             <a href="/">Forgot password?</a>
-          </ForgotLink>
+          </PasswordResetLink>
 
           <Button variant="Primary" type="submit" width="340px">
             Sign In
           </Button>
 
-          <ForgotLinkTwo>
+          <SignupPrompt>
             Don’t have an account? <a href="/signup">Sign Up</a>
-          </ForgotLinkTwo>
-        </InputsWrapper>
+          </SignupPrompt>
+        </FormFields>
       </form>
     </FormTemplate>
   );
@@ -56,26 +56,34 @@ const SignIn: React.FC = () => {
 export default SignIn;
 
 // --- styled components ---
-const InputsWrapper = styled.div`
+const FormFields = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 5px;
   align-items: center;
+  border: 1px solid #ccc;      
+  padding: 24px;                 
+  width: 380px;                  
+  margin: 20px auto;             
 `;
 
-const ForgotLink = styled(StyledLink)`
+const PasswordResetLink = styled(StyledLink)`
   margin: 0 0 5px;
   padding: 0;
   display: flex;
-  justify-content: flex-end;
+  justify-content: left;
   width: 340px;
+
+  a {
+    color: black;
+  }
 `;
 
-const ForgotLinkTwo = styled(StyledLink)`
-  margin: 6px;
-  padding: 0;
-  display: flex;
-  flex-direction: row;
+const SignupPrompt = styled(StyledLink)`
+margin: 6px;
+padding: 0;
+display: flex;
+flex-direction: row;
   align-items: center;
   gap: 4px;
   justify-content: center;

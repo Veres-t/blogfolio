@@ -1,10 +1,10 @@
-// src/components/common/Pages/BlogList.tsx
+// src/components/common/Pages/Allposts.tsx
 import React, { useState } from 'react';
 import FormTemplate from './FormTemplate';
 import Tabs from '../Tabs';
 import PostList from '../../PostList';
 
-const BlogList: React.FC = () => {
+const Allposts: React.FC = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 10;
@@ -29,4 +29,4 @@ const BlogList: React.FC = () => {
   );
 };
 
-export default BlogList;
+export default Allposts;

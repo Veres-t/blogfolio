@@ -46,7 +46,7 @@ const FormTemplate: React.FC<PageProps> = ({
 
       <StyledMain>
         <ContentContainer>
-          {showBackButton && <BackHomeButton>Back</BackHomeButton>}
+          {showBackButton && <BackHomeButton>Back to home</BackHomeButton>}
           <Title text={title} />
           {children}
         </ContentContainer>
@@ -74,7 +74,7 @@ const FormTemplate: React.FC<PageProps> = ({
 
 export default FormTemplate;
 
-// -------------------- STYLES --------------------
+
 const StyledDiv = styled.div`
   min-height: 100vh;
   display: flex;

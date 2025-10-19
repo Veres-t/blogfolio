@@ -45,7 +45,7 @@ const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin: 20px;
+  margin: 8px;
 `;
 
 const Label = styled.label`

@@ -2,7 +2,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider as StyledThemeProvider } from 'styled-components';
-import BlogList from './components/common/Pages/BlogList';
+import Allposts from './components/common/Pages/Allposts';
 import SignUp from './components/common/Pages/SignUp';
 import Template from './components/common/Pages/Template';
 import PostPage from './components/common/Pages/PostPage';
@@ -15,7 +15,7 @@ const App: React.FC = () => {
     <Router>
       <Routes>
         <Route path="/" element={<Template />} />
-        <Route path="/blog" element={<BlogList />} />
+        <Route path="/allposts" element={<Allposts/>} />
         <Route path="/post/:id" element={<PostPage />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/signin" element={<SignIn />} />

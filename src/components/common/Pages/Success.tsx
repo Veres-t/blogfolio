@@ -1,44 +1,46 @@
-// src/components/common/Pages/Success.tsx
-import React from "react";
-import FormTemplate from "./FormTemplate";
-import  Button  from "../Button";
-import styled from "styled-components";
+import React from 'react';
+import FormTemplate from './FormTemplate';
+import Button from "../Button";
+import { ContentContainer } from './Template';
+import styled from 'styled-components';
 
-interface SuccessProps {
-  message?: string;
-  onReturn?: () => void;
-}
-
-const Success: React.FC<SuccessProps> = ({
-  message = "Operation completed successfully!",
-  onReturn,
-}) => {
+const RegistrationSuccess: React.FC = () => {
   return (
     <FormTemplate title="Success" showBackButton={true}>
-      <ContentWrapper>
-        <Message>{message}</Message>
-        <Button variant="Primary" onClick={onReturn} width="200px">
-          Return
+      <Wrapper>
+        <Message>
+          Email confirmed.<br />
+          Your registration is now completed
+        </Message>
+        <Button variant="Primary" width="400px">
+          Go to home
         </Button>
-      </ContentWrapper>
+      </Wrapper>
     </FormTemplate>
   );
 };
 
-export default Success;
+export default RegistrationSuccess;
 
-// --- Styled Components ---
-const ContentWrapper = styled.div`
+const Wrapper = styled(ContentContainer)`
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 40px;
+  gap: 16px;
+  align-items: flex-start; 
+  border: 1px solid #ccc;
+  width: 440px;
+  height: auto; 
+  padding: 24px;
+  box-sizing: border-box;
+  margin: 40px auto;
+
+  & > button {
+margin: o auto; 
+  }
 `;
 
 const Message = styled.p`
-  font-size: 18px;
-  color: green;
-  text-align: center;
+  font-size: 16px;
+  color: #000;
+  text-align: left;
 `;
