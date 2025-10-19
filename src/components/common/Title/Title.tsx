@@ -10,10 +10,9 @@ return <StyledTitle>{text}</StyledTitle>
 };
 
 const StyledTitle = styled.h1`
-font-size: 24px;
+font-size: 40px;
 font-weight: bold;
 color: #000000;
 display:flex;
 justify-content: left;
-margin-left: 20px;
 `;

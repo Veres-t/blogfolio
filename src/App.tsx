@@ -1,30 +1,28 @@
-import React, { FC, useState } from 'react';
-import { Title } from "./components/Title";
-import { User } from "./components/User";
-import { Button } from "./components/Button";
-import { HamburgerMenu } from "./components/HamburgerMenu";
-import "./App.css"; // пустой
+// src/App.tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider as StyledThemeProvider } from 'styled-components';
+import Allposts from './components/common/Pages/Allposts';
+import SignUp from './components/common/Pages/SignUp';
+import Template from './components/common/Pages/Template';
+import PostPage from './components/common/Pages/PostPage';
+import SignIn from './components/common/Pages/SignIn';
+import Success from './components/common/Pages/Success';
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false); // состояние меню
 
-  const toggleMenu = () => {
-    setMenuOpen((prev) => !prev);
-  };
-
+const App: React.FC = () => {
   return (
-    <div>
-      <Title text={'Sign In'} />
-      <User username={'Tatiana Veres'} />
-      <Button type="Primary" text="Primary"></Button>
-      <Button type="Secondary" text="Secondary"></Button>
-      <Button type="Secondary2" text="Secondary 2"></Button>
-      <HamburgerMenu
-        active={menuOpen}
-        onClick={toggleMenu}
-      />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Template />} />
+        <Route path="/allposts" element={<Allposts/>} />
+        <Route path="/post/:id" element={<PostPage />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/success" element={<Success />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
