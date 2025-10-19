@@ -94,7 +94,7 @@ const PostPage: React.FC = () => {
 
 export default PostPage;
 
-// ---------- Styled Components ----------
+
 
 const PageWrapper = styled.main`
   max-width: 850px;

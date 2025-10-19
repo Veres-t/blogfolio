@@ -55,7 +55,7 @@ const SignIn: React.FC = () => {
 
 export default SignIn;
 
-// --- styled components ---
+
 const FormFields = styled.div`
   display: flex;
   flex-direction: column;

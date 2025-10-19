@@ -56,11 +56,10 @@ const SignUp: React.FC = () => {
 
 export default SignUp;
 
-// --- Styled Components ---
 const FormFields = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 5px; /* уменьшенный промежуток между полями */
+  gap: 5px; 
   align-items: center;
   border: 1px solid #ccc;
   padding: 24px;
