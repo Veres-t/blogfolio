@@ -115,9 +115,9 @@ const PageNumbers = styled.div`
 const PageNumber = styled.span<{ $isActive: boolean }>`
   font-size: 14px;
   cursor: pointer;
-  color: #000;
-  font-weight: ${(props) => (props.$isActive ? "bold" : "normal")};
-  text-decoration: ${(props) => (props.$isActive ? "underline" : "none")};
+  color: ${({ theme }) => theme.text};
+  font-weight: ${({ $isActive }) => ($isActive ? "bold" : "normal")};
+  text-decoration: ${({ $isActive }) => ($isActive ? "underline" : "none")};
 `;
 
 const PageButton = styled.button`
@@ -125,7 +125,7 @@ const PageButton = styled.button`
   border: none;
   font-size: 14px;
   cursor: pointer;
-  color: #000;
+  color: ${({ theme }) => theme.text};
   opacity: 0.6;
   display: flex;
   align-items: center;
@@ -135,8 +135,12 @@ const PageButton = styled.button`
     cursor: not-allowed;
     opacity: 0.3;
   }
+
+  &:hover:not(:disabled) {
+    color: ${({ theme }) => theme.primary};
+  }
 `;
 
 const Ellipsis = styled.span`
-  color: #000;
+  color: ${({ theme }) => theme.text};
 `;

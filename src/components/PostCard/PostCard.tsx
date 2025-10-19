@@ -75,7 +75,6 @@ export const PostCard: FC<PostCardProps> = ({
 
 export default PostCard;
 
-
 // ---------- styled components ----------
 
 const Wrapper = styled.div`
@@ -86,7 +85,7 @@ const Wrapper = styled.div`
   width: 100%;
   margin: 0 auto;
   border-radius: 10px;
-  background: #fff;
+  background: ${({ theme }) => theme.inputBackground};
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
@@ -197,7 +196,7 @@ const Content = styled.div<{ $variant: string }>`
 
 const DateText = styled.span`
   font-size: 12px;
-  color: #888;
+  color: ${({ theme }) => theme.text};
   margin-bottom: 6px;
 `;
 
@@ -206,11 +205,11 @@ const Title = styled.h3<{ $variant: string }>`
   line-height: 150%;
   margin: 0 0 8px 0;
   font-weight: 800;
-  color: #1d3557;
+  color: ${({ theme }) => theme.text};
   transition: color 0.2s ease;
 
   &:hover {
-    color: #457b9d;
+    color: ${({ theme }) => theme.primary};
   }
 
   ${({ $variant }) =>
@@ -223,7 +222,7 @@ const Title = styled.h3<{ $variant: string }>`
 const Text = styled.p`
   font-size: 15px;
   line-height: 1.6;
-  color: #555;
+  color: ${({ theme }) => theme.text};
   margin-bottom: 10px;
   text-align: justify;
 
@@ -234,7 +233,7 @@ const Text = styled.p`
 
 const Divider = styled.hr`
   border: none;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid ${({ theme }) => theme.cardBorder};
   margin: 12px 0;
 `;
 
@@ -257,6 +256,7 @@ export const ActionsRight = styled.div`
 
 export const MirroredIcon = styled(FontAwesomeIcon)`
   transform: scaleX(-1);
+  color: ${({ theme }) => theme.text};
 `;
 
 export const IconBtn = styled.button`
@@ -267,15 +267,15 @@ export const IconBtn = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #333;
+  color: ${({ theme }) => theme.text};
   border-radius: 50%;
   width: 32px;
   height: 32px;
   transition: background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background: #f1f1f1;
-    color: #1d3557;
+    background: ${({ theme }) => theme.inputBackground};
+    color: ${({ theme }) => theme.primary};
   }
 `;
 
@@ -287,6 +287,6 @@ const LikesWrapper = styled.div`
 
 const LikesCount = styled.span`
   font-size: 14px;
-  color: #1d3557;
+  color: ${({ theme }) => theme.text};
   font-weight: 600;
 `;
