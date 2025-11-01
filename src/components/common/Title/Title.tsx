@@ -1,18 +1,20 @@
-import React from "react";
+import React, { FC } from "react";
 import styled from "styled-components";
 
-interface ITitle{
-text: string;
+interface ITitle {
+  text: string;
 }
 
-export const Title: React.FC<ITitle>=({text})=>{
-return <StyledTitle>{text}</StyledTitle>
+export const Title: FC<ITitle> = ({ text }) => {
+  return <StyledTitle>{text}</StyledTitle>;
 };
 
+export default Title;
+
 const StyledTitle = styled.h1`
-font-size: 40px;
-font-weight: bold;
-color: #000000;
-display:flex;
-justify-content: left;
+  font-size: 40px;
+  font-weight: bold;
+  color: ${({ theme }) => theme.text};
+  display: flex;
+  justify-content: left;
 `;

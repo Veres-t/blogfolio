@@ -40,6 +40,7 @@ export const Input: FC<IInput> = ({
   );
 };
 
+export default Input;
 
 const Wrapper = styled.div`
   display: flex;
@@ -50,11 +51,11 @@ const Wrapper = styled.div`
 
 const Label = styled.label`
   font-weight: bold;
-  color: black;
+  color: ${({ theme }) => theme.text};
 `;
 
 const ErrorText = styled.p`
-  color: red;
+  color: ${({ theme }) => theme.error};
   font-size: 12px;
   margin: -4px 0 0;
 `;
@@ -63,39 +64,44 @@ const StyledInput = styled.input<{ $hasError?: boolean; disabled?: boolean }>`
   padding: 8px 12px;
   font-size: 16px;
   border-radius: 4px;
-  border: 1px solid ${({ $hasError }) => ($hasError ? "#d32f2f" : "#ccc")};
+  border: 1px solid
+    ${({ $hasError, theme }) => ($hasError ? theme.error : theme.inputBorder)};
   outline: none;
   width: 340px;
-  background-color: ${({ disabled }) => (disabled ? "#f5f5f5" : "white")};
-  color: ${({ disabled }) => (disabled ? "#999" : "#000")};
+  background-color: ${({ disabled, theme }) =>
+    disabled ? theme.disabledBackground : theme.inputBackground};
+  color: ${({ disabled, theme }) =>
+    disabled ? theme.disabledText : theme.text};
   box-sizing: border-box;
   cursor: ${({ disabled }) => (disabled ? "not-allowed" : "text")};
   transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 
   /* Hover — только если не disabled и нет ошибки */
-  ${({ disabled, $hasError }) =>
+  ${({ disabled, $hasError, theme }) =>
     !disabled &&
     !$hasError &&
     css`
       &:hover {
-        border-color: #000;
+        border-color: ${theme.text};
       }
     `}
 
   /* Focus */
   &:focus {
-    border-color: ${({ $hasError }) => ($hasError ? "#d32f2f" : "#000")};
+    border-color: ${({ $hasError, theme }) =>
+      $hasError ? theme.error : theme.text};
   }
 
-  /* Active (клик) */
+  /* Active */
   &:active {
-    border-color: ${({ $hasError }) => ($hasError ? "#d32f2f" : "#666")};
+    border-color: ${({ $hasError, theme }) =>
+      $hasError ? theme.error : theme.primary};
   }
 
   /* Error */
-  ${({ $hasError }) =>
+  ${({ $hasError, theme }) =>
     $hasError &&
     css`
-      border-color: #d32f2f;
+      border-color: ${theme.error};
     `}
 `;

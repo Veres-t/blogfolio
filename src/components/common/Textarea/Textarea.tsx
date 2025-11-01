@@ -28,16 +28,18 @@ export const Textarea: FC<ITextarea> = ({
   );
 };
 
+export default Textarea;
+
 const StyledTextareaWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin:20px;
+  margin: 20px;
 `;
 
 const StyledLabel = styled.label`
   font-weight: bold;
-  color: black;
+  color: ${({ theme }) => theme.text};
 `;
 
 const StyledTextarea = styled.textarea`
@@ -46,14 +48,13 @@ const StyledTextarea = styled.textarea`
   padding: 10px;
   font-size: 14px;
   border-radius: 2px;
-  color: black;
-  background-color: white;
-  border: 1px solid grey;
+  color: ${({ theme }) => theme.text};
+  background-color: ${({ theme }) => theme.inputBackground};
+  border: 1px solid ${({ theme }) => theme.inputBorder};
   outline: none;
   resize: none;
 
   &:focus {
-    border-color: black; 
-    border: 1px solid;
+    border: 1px solid ${({ theme }) => theme.cardBorder};
   }
 `;
